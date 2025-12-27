@@ -1,0 +1,371 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.game-container {
+  display: flex;
+  min-height: 350px;
+}
+
+.draw {
+  flex: 1;
+  padding: 20px;
+  width: 50%;
+  background-color: #eee;
+  position: relative;
+}
+
+.pregnant,
+.circle,
+.pregnancy,
+.pregnant::before,
+.pregnant::after,
+.leg-l,
+.leg-r,
+.body::after,
+.body::before,
+.body,
+.head {
+  visibility: hidden;
+}
+
+.pregnant {
+  height: 100%;
+  width: 4px;
+  background-color: black;
+  left: 50%;
+  transform: translateX(-50%);
+  position: relative;
+}
+
+.pregnant::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 4px;
+  background-color: black;
+  top: 20px;
+}
+
+.pregnant::before {
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 4px;
+  background-color: black;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.pregnancy {
+  width: 4px;
+  height: 48px;
+  background-color: black;
+  position: absolute;
+  left: 78px;
+  top: 24px;
+}
+
+.circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: black 4px dashed;
+  position: absolute;
+  left: 33px;
+  top: 67px;
+}
+
+.head {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: black 4px solid;
+  position: absolute;
+  left: 43px;
+  top: 77px;
+}
+
+.body {
+  width: 4px;
+  height: 100px;
+  background-color: black;
+  position: absolute;
+  left: 77px;
+  top: 146px;
+}
+
+.body::before {
+  content: "";
+  position: absolute;
+  background-color: black;
+  height: 4px;
+  width: 50px;
+  top: 10px;
+  transform: rotate(-30deg);
+
+}
+
+.body::after {
+  content: "";
+  position: absolute;
+  background-color: black;
+  height: 4px;
+  width: 50px;
+  top: 10px;
+  right: 0;
+  transform: rotate(30deg);
+}
+
+.leg-r {
+  position: absolute;
+  background-color: black;
+  height: 4px;
+  width: 60px;
+  transform: rotate(30deg);
+  left: 74px;
+  top: 258px;
+}
+
+.leg-l {
+  position: absolute;
+  background-color: black;
+  height: 4px;
+  width: 60px;
+  transform: rotate(-30deg);
+  left: 25px;
+  top: 256px;
+}
+
+.letters {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.letters span {
+  height: 55px;
+  width: 55px;
+  background-color:cadetblue;
+  padding: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+.answer {
+  margin-top: 20px;
+  border-top: solid 1px black;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  background-color: #eee;
+  padding: 10px;
+  height: fit-content;
+  gap: 10px;
+}
+
+.answer .ch,
+.answer .space {
+  background-color: white;
+
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: larger;
+  font-weight: 800;
+}
+
+.answer .space {
+  background-color: #eee;
+  color: black;
+
+}
+
+.answer .ch {
+  border-bottom: solid black 3px;
+}
+
+.wrong-1 .pregnant::before {
+  visibility: visible;
+}
+
+.wrong-2 .pregnant {
+  visibility: visible;
+}
+
+.wrong-3 .pregnant::after {
+  visibility: visible;
+}
+
+.wrong-4 .pregnancy {
+  visibility: visible;
+}
+
+.wrong-5 .circle {
+  visibility: visible;
+}
+
+.wrong-6 .head {
+  visibility: visible;
+}
+
+.wrong-7 .body {
+  visibility: visible;
+}
+
+.wrong-8 .body::after,
+.wrong-8 .body::before {
+  visibility: visible;
+}
+
+.wrong-9 .leg-l,
+.wrong-9 .leg-r {
+  visibility: visible;
+}
+
+.gameOver,
+.success {
+
+  color: white;
+  border-radius: 20px;
+  padding: 20px 50px;
+  width: fit-content;
+  margin: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+}
+
+.success {
+  background-color: green;
+}
+
+.gameOver {
+  background-color: red;
+}
+
+.gameOver p {
+  text-transform: capitalize;
+}
+
+h1 {
+  text-align: center;
+  text-transform: capitalize;
+  margin: 0;
+  font-size: 3em;
+}
+
+.try-again {
+  text-transform: capitalize;
+  outline: none;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  display: block;
+  margin: auto;
+  cursor: pointer;
+}
+
+.gameOver .try-again {
+  color: red;
+  background-color: yellow;
+}
+
+.end {
+  display: block;
+}
+
+.say {
+  cursor: none;
+  opacity: 0.5;
+}
+
+@media(max-width: 805px) {
+
+  .letters span,
+  .answer .ch,
+  .answer .space {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .pregnancy {
+    left: 53px;
+  }
+
+  .circle {
+    left: 30px;
+    top: 70px;
+    width: 50px;
+    height: 50px;
+    border: black 2px dashed;
+  }
+
+  .head {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: black 2px solid;
+    position: absolute;
+    left: 35px;
+    top: 75px;
+  }
+
+  .body {
+    width: 2px;
+    height: 90px;
+    background-color: black;
+    position: absolute;
+    left: 55px;
+    top: 115px;
+  }
+
+  .body::before,
+  .body::after {
+    height: 2px;
+  }
+
+  .leg-r,
+  .leg-l {
+    position: absolute;
+    background-color: black;
+    height: 2px;
+    width: 40px;
+
+  }
+
+  .leg-r {
+    left: 52px;
+    top: 214px;
+  }
+
+  .leg-l {
+    left: 19px;
+    top: 213px;
+  }
+}
